@@ -313,3 +313,7 @@ td{font-size:17px}
 /* 그래프는 표시하지 않는다 */
 svg.kr-spark{display:none}
 .kr-meta{margin-top:auto}
+
+/* 지수 바탕색: 반투명이라 위치에 따라 검게 보이던 문제를 불투명한 남색으로 통일 */
+.market{background:#14243e}
+.market .mini{background:#1c304f;border-color:rgba(255,255,255,.12)}
