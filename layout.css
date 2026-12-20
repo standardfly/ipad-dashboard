@@ -388,3 +388,16 @@ html,body{background:#0b1626}
   .refresh-btn{padding:6px 12px;font-size:13px}
 }
 @media (min-width:901px){.market{height:auto}}
+/* 미니2 가로: 지수 카드 빈 공간 축소. 지수 행을 줄이고 뉴스 행을 넓히며 지수 글자·여백을 조인다. */
+@media (min-width:901px) and (max-width:1100px) and (max-height:820px){
+  main{grid-template-rows:minmax(0,1.14fr) minmax(0,.86fr)}
+  .news-list li{padding:8px 0;font-size:16px}
+  .news-list li:first-child{padding-top:0}
+  #market-grid{grid-gap:6px;gap:6px}
+  .kr-card{padding:6px 10px}
+  .kr-name{font-size:12px;line-height:1.2}
+  .kr-price{font-size:22px;line-height:1.15;margin:1px 0}
+  .kr-change{font-size:12px;line-height:1.2}
+  .kr-meta{font-size:10px;line-height:1.2}
+}
+@media (min-width:901px){#market-grid{-webkit-align-items:stretch;align-items:stretch}.kr-card{height:100%;box-sizing:border-box}}
