@@ -323,3 +323,12 @@ html,body{background:#0b1626}
 .card{background:#14243e}
 .stat,.hourly div,.mini,.cal-head button{background:#1c304f;border-color:rgba(255,255,255,.12)}
 .weather-grid div,#forecast div,button{background:#1c304f;border-color:rgba(255,255,255,.12)}
+/* 미니2 가로: 날씨·지수 카드의 남는 높이를 한곳에 몰지 않고 항목 사이로 균등하게 나눈다. margin-top:auto가 남는 높이를 전부 가져가 날씨 중간과 지수 밑줄 위에 큰 빈칸이 생기던 문제. */
+@media (min-width:901px) and (max-width:1100px) and (max-height:820px){
+  .col>.card:first-child,.kr-card{-webkit-justify-content:space-between;justify-content:space-between}
+  .col>.card:first-child h2{margin-bottom:0}
+  .weather-grid{margin-top:0}
+  #forecast{margin-top:0;padding-top:0}
+  .kr-price{margin:0}
+  .kr-meta{margin-top:0}
+}
