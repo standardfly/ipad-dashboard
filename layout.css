@@ -310,3 +310,6 @@ td{font-size:17px}
   .kr-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   svg.kr-spark{display:block;width:100%}
 }
+/* 그래프는 표시하지 않는다 */
+svg.kr-spark{display:none}
+.kr-meta{margin-top:auto}
