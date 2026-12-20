@@ -387,3 +387,4 @@ html,body{background:#0b1626}
   .kr-meta{font-size:11px}
   .refresh-btn{padding:6px 12px;font-size:13px}
 }
+@media (min-width:901px){.market{height:auto}}
