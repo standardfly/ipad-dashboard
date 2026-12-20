@@ -305,3 +305,8 @@ td{font-size:17px}
   .market h2{font-size:15px;margin-bottom:6px}
   #market-grid{height:auto;-webkit-flex:1;flex:1}
 }
+@media (orientation:landscape) and (min-width:901px) and (max-width:1100px) and (max-height:820px){
+  .kr-change{font-size:14px;line-height:1.2}
+  .kr-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  svg.kr-spark{display:block;width:100%}
+}
