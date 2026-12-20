@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""코스피·코스닥·미국 지수·원달러 환율을 가져와 data.json에 저장한다.
+"""지수·환율을 가져와 data.json에 저장한다.
 
-구형 아이패드 사파리에서 TradingView 위젯이 뜨지 않아,
-모든 지수를 이 파일로 내려받아 자체 카드로 표시한다.
-소스: 국내 지수는 네이버금융 우선, 그 외는 Yahoo Finance 우선,
-실패하면 Stooq로 대체한다. 값이 바뀌지 않으면 파일을 건드리지 않는다.
+구형 아이패드 사파리에서 TradingView 위젯이 뜨지 않아 모든 지수를
+이 파일로 내려받아 자체 카드로 표시한다.
+소스: 국내 지수는 네이버금융, 미국 지수·환율은 CNBC를 우선 쓰고
+실패하면 Yahoo Finance, Stooq 순으로 대체한다.
+값이 바뀌지 않으면 파일을 건드리지 않는다.
 """
 import csv
 import io
@@ -25,13 +26,13 @@ INDICES = [
      "yahoo": "%5EKS11", "stooq": "%5Ekospi"},
     {"key": "kosdaq", "name": "코스닥", "naver": "KOSDAQ",
      "yahoo": "%5EKQ11", "stooq": "%5Ekosdaq"},
-    {"key": "sp500", "name": "S&P 500",
+    {"key": "sp500", "name": "S&P 500", "cnbc": ".SPX",
      "yahoo": "%5EGSPC", "stooq": "%5Espx"},
-    {"key": "nasdaq100", "name": "나스닥100",
+    {"key": "nasdaq100", "name": "나스닥100", "cnbc": ".NDX",
      "yahoo": "%5ENDX", "stooq": "%5Endq"},
-    {"key": "dow", "name": "다우",
+    {"key": "dow", "name": "다우", "cnbc": ".DJI",
      "yahoo": "%5EDJI", "stooq": "%5Edji"},
-    {"key": "usdkrw", "name": "원/달러",
+    {"key": "usdkrw", "name": "원/달러", "cnbc": "USDKRW%3D",
      "yahoo": "KRW%3DX", "stooq": "usdkrw"},
 ]
 
@@ -87,6 +88,20 @@ def from_naver(idx):
                 basic.get("localTradedAt"))
 
 
+def from_cnbc(idx):
+    url = ("https://quote.cnbc.com/quote-html-webservice/restQuote/"
+           f"symbolType/symbol?symbols={idx['cnbc']}&requestMethod=itv"
+           "&noform=1&partnerId=2&fund=1&exthrs=1&output=json")
+    data = json.loads(fetch(url))
+    quote = data["FormattedQuoteResult"]["FormattedQuote"][0]
+    price = num(quote.get("last"))
+    prev = num(quote.get("previous_day_closing"))
+    if prev is None and price is not None and quote.get("change") is not None:
+        prev = price - num(quote["change"])
+    return make(idx["name"], price, prev, [], "CNBC",
+                quote.get("last_time"))
+
+
 def from_yahoo(idx):
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{idx['yahoo']}"
            "?range=1mo&interval=1d")
@@ -119,6 +134,8 @@ def providers(idx):
     order = []
     if "naver" in idx:
         order.append(("네이버", from_naver))
+    if "cnbc" in idx:
+        order.append(("CNBC", from_cnbc))
     order.append(("Yahoo", from_yahoo))
     order.append(("Stooq", from_stooq))
     return order
@@ -137,8 +154,11 @@ def main():
     for idx in INDICES:
         for label, fn in providers(idx):
             try:
-                result[idx["key"]] = fn(idx)
-                print(f"{idx['name']}: {result[idx['key']]['price']} ({label})")
+                value = fn(idx)
+                if not value["spark"] and old.get(idx["key"], {}).get("spark"):
+                    value["spark"] = old[idx["key"]]["spark"]
+                result[idx["key"]] = value
+                print(f"{idx['name']}: {value['price']} ({label})")
                 break
             except Exception as exc:
                 print(f"{idx['name']} {label} 실패: {exc}", file=sys.stderr)
