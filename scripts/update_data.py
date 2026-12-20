@@ -32,7 +32,7 @@ INDICES = [
      "yahoo": "%5ENDX", "stooq": "%5Endq"},
     {"key": "dow", "name": "다우", "cnbc": ".DJI",
      "yahoo": "%5EDJI", "stooq": "%5Edji"},
-    {"key": "usdkrw", "name": "원/달러", "cnbc": "USDKRW%3D",
+    {"key": "usdkrw", "name": "원/달러", "cnbc": "KRW%3D",
      "yahoo": "KRW%3DX", "stooq": "usdkrw"},
 ]
 
