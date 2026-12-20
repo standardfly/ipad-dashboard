@@ -1,0 +1,171 @@
+/* 아이패드 반응형 레이아웃
+   기종마다 다른 CSS 뷰포트(미니2 1024x768, 미니6 1133x744,
+   에어 1180x820, 프로 11 1194x834, 프로 12.9 1366x1024 등)에
+   전체 화면으로 띄웠을 때 스크롤 없이 한 화면에 딱 맞춘다.
+   body를 전체 높이 flex로 만들고 main이 남은 높이를 모두 차지하며,
+   카드와 글자는 화면 크기에 따라 단계별로 함께 커진다.
+   iOS 12 Safari에서도 동작하도록 clamp 같은 최신 문법은 쓰지 않는다. */
+html,body{height:100%}
+body{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;padding:14px 18px;height:100dvh}
+header{-webkit-flex:none;flex:none;margin-bottom:10px}
+#date{font-size:19px;line-height:1.15}
+#clock{font-size:58px;line-height:1}
+#clock .sec{font-size:24px}
+#head-weather{font-size:17px}
+.head-right button{margin-top:6px;padding:6px 14px;font-size:13px}
+main{-webkit-flex:1;flex:1;min-height:0;grid-template-columns:35% 1fr;grid-template-rows:minmax(0,1fr);grid-gap:12px;gap:12px}
+.col{grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-gap:12px;gap:12px;min-height:0}
+.card{padding:16px 18px;border-radius:20px;overflow:hidden}
+.card h2{font-size:16px;margin-bottom:10px}
+.col .card{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#w-icon{width:58px;height:58px;margin-right:14px;font-size:52px;line-height:1}
+#w-temp{font-size:50px}
+#w-desc{font-size:16px;margin-top:4px}
+.weather-grid{grid-gap:8px;gap:8px;margin-top:12px}
+.weather-grid div{padding:8px 4px}
+.weather-grid b{font-size:17px}
+#forecast{grid-gap:5px;gap:5px;margin-top:auto;padding-top:10px}
+#forecast div{padding:6px 1px;font-size:12px}
+#forecast img{width:26px;height:26px;margin:3px auto}
+.cal-head{margin-bottom:8px}
+#cal-title{font-size:18px}
+.cal-head button{padding:3px 11px}
+.col table{-webkit-flex:1;flex:1;min-height:0}
+th{padding:4px 0;font-size:12px}
+td{padding:7px 0;font-size:16px;line-height:1.15}
+.market{height:auto;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#market-grid{-webkit-flex:1;flex:1;min-height:0;grid-gap:10px;gap:10px;grid-auto-rows:minmax(0,1fr)}
+.kr-card{padding:12px 14px;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.kr-price{font-size:34px;margin:4px 0 2px}
+.kr-spark{height:36px;margin-top:auto}
+.kr-meta{margin-top:6px}
+footer{-webkit-flex:none;flex:none;margin-top:8px;font-size:11px}
+/* 세로: 날씨와 달력을 나란히 놓고, 지수는 3열로 아래에 */
+@media (orientation:portrait){
+body{padding:14px 16px}
+header{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:flex-end;align-items:flex-end}
+.head-right{text-align:right}
+#date{font-size:17px}
+#clock{font-size:50px}
+main{grid-template-columns:1fr;grid-template-rows:minmax(290px,30%) minmax(0,1fr)}
+.col{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+#market-grid{grid-template-columns:repeat(3,1fr)}
+.kr-price{font-size:32px}
+}
+/* 큰 아이패드 가로 (에어, 프로 11): 글자와 여백 확대 */
+@media (orientation:landscape) and (min-width:1100px) and (min-height:800px){
+body{padding:18px 22px}
+#date{font-size:22px}
+#clock{font-size:68px}
+#clock .sec{font-size:28px}
+#head-weather{font-size:20px}
+main{grid-gap:14px;gap:14px}
+.col{grid-gap:14px;gap:14px}
+.card{padding:20px 22px;border-radius:24px}
+.card h2{font-size:19px;margin-bottom:12px}
+#w-icon{width:68px;height:68px;font-size:60px}
+#w-temp{font-size:58px}
+#w-desc{font-size:18px}
+.weather-grid b{font-size:20px}
+#forecast div{font-size:14px}
+#forecast img{width:32px;height:32px}
+#cal-title{font-size:21px}
+td{padding:6px 0;font-size:18px}
+.kr-card{padding:16px 18px}
+.kr-price{font-size:42px}
+.kr-spark{height:48px}
+footer{font-size:12px}
+}
+/* 가장 큰 아이패드 가로 (프로 12.9, 에어 13) */
+@media (orientation:landscape) and (min-width:1300px) and (min-height:950px){
+body{padding:22px 26px}
+#date{font-size:25px}
+#clock{font-size:82px}
+#clock .sec{font-size:34px}
+#head-weather{font-size:23px}
+main{grid-gap:18px;gap:18px}
+.col{grid-gap:18px;gap:18px}
+.card{padding:24px 26px;border-radius:28px}
+.card h2{font-size:22px}
+#w-icon{width:82px;height:82px;font-size:74px}
+#w-temp{font-size:70px}
+#w-desc{font-size:21px}
+.weather-grid div{padding:12px 4px}
+.weather-grid b{font-size:23px}
+#forecast div{font-size:16px;padding:9px 1px}
+#forecast img{width:38px;height:38px}
+#cal-title{font-size:24px}
+th{font-size:14px}
+td{padding:8px 0;font-size:21px}
+.kr-card{padding:20px 22px}
+.kr-price{font-size:50px}
+.kr-spark{height:60px}
+footer{font-size:13px}
+}
+/* 큰 아이패드 세로 (에어, 프로): 높이에 맞춰 확대 */
+@media (orientation:portrait) and (min-height:1150px){
+body{padding:18px 20px}
+#date{font-size:20px}
+#clock{font-size:62px}
+#clock .sec{font-size:26px}
+#head-weather{font-size:19px}
+main{grid-gap:14px;gap:14px}
+.col{grid-gap:14px;gap:14px}
+.card{padding:20px 22px;border-radius:24px}
+.card h2{font-size:19px}
+#w-icon{width:68px;height:68px;font-size:60px}
+#w-temp{font-size:58px}
+#w-desc{font-size:18px}
+.weather-grid b{font-size:20px}
+#forecast div{font-size:14px}
+#forecast img{width:32px;height:32px}
+#cal-title{font-size:21px}
+td{padding:7px 0;font-size:19px}
+.kr-card{padding:16px 18px}
+.kr-price{font-size:40px}
+.kr-spark{height:52px}
+footer{font-size:12px}
+}
+@media (orientation:portrait) and (min-height:1300px){
+#date{font-size:23px}
+#clock{font-size:74px}
+#head-weather{font-size:22px}
+.card{padding:24px 26px;border-radius:28px}
+.card h2{font-size:22px}
+#w-icon{width:80px;height:80px;font-size:72px}
+#w-temp{font-size:68px}
+#forecast div{font-size:16px}
+#forecast img{width:38px;height:38px}
+#cal-title{font-size:24px}
+td{padding:9px 0;font-size:22px}
+.kr-price{font-size:48px}
+.kr-spark{height:64px}
+}
+/* Safari 도구막대가 보여 높이가 짧을 때: 잘리지 않게 축소 */
+@media (orientation:landscape) and (max-height:700px){
+body{padding:10px 16px}
+header{margin-bottom:8px}
+#date{font-size:16px}
+#clock{font-size:44px}
+#clock .sec{font-size:19px}
+#head-weather{font-size:15px}
+.card{padding:12px 14px}
+.card h2{margin-bottom:6px;font-size:15px}
+#w-icon{width:44px;height:44px;font-size:40px}
+#w-temp{font-size:40px}
+.weather-grid{margin-top:8px}
+.weather-grid div{padding:5px 4px}
+#forecast{padding-top:7px}
+#forecast img{width:20px;height:20px}
+td{padding:4px 0;font-size:15px}
+.kr-price{font-size:28px}
+.kr-spark{height:26px}
+}
+/* 좁은 화면에서는 한 열로 쌓고 스크롤 허용 */
+@media (max-width:600px){
+body{height:auto;overflow:auto}
+main{grid-template-columns:1fr;grid-template-rows:auto}
+.col{grid-template-columns:1fr;grid-template-rows:auto}
+.market{height:auto}
+#market-grid{grid-template-columns:1fr 1fr}
+}
