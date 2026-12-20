@@ -38,3 +38,24 @@
   tick();
   setInterval(tick,1000);
 })();
+/* v12: 날짜와 전자시계를 바늘시계 오른쪽에 붙여 한 덩어리로 표시 (ES5) */
+(function(){
+  var wrap=document.querySelector('.analog-clock');
+  var date=document.getElementById('date');
+  var clock=document.getElementById('clock');
+  if(!wrap||!clock) return;
+  var side=document.createElement('div');
+  side.className='clock-side';
+  side.style.cssText='display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;text-align:left';
+  if(date) side.appendChild(date);
+  side.appendChild(clock);
+  wrap.style.width='auto';
+  wrap.style.display='-webkit-flex';
+  wrap.style.display='flex';
+  wrap.style.webkitAlignItems='center';
+  wrap.style.alignItems='center';
+  wrap.style.textAlign='left';
+  var svg=wrap.querySelector('svg');
+  if(svg){svg.style.webkitFlex='none';svg.style.flex='none';svg.style.marginRight='14px';}
+  wrap.appendChild(side);
+})();
