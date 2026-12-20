@@ -56,7 +56,7 @@ $('cal-prev').onclick=function(){calDate.setMonth(calDate.getMonth()-1);renderCa
 $('cal-next').onclick=function(){calDate.setMonth(calDate.getMonth()+1);renderCal();};
 renderCal();
 $('wake').onclick=function(){var b=this;if('wakeLock' in navigator){navigator.wakeLock.request('screen').then(function(){b.textContent='화면 켜짐 유지 중';}).catch(function(){b.textContent='화면 켜짐 유지 불가';});}else{b.textContent='이 브라우저는 미지원';}};
-var SYMBOLS=[['KRX:KOSPI','코스피'],['KRX:KOSDAQ','코스닥'],['FOREXCOM:SPXUSD','S&P 500'],['FOREXCOM:NSXUSD','나스닥100'],['OANDA:US30USD','다우'],['FX_IDC:USDKRW','원/달러']];
+var SYMBOLS=[['TVC:KOSPI','코스피'],['KRX:KOSDAQ','코스닥'],['FOREXCOM:SPXUSD','S&P 500'],['FOREXCOM:NSXUSD','나스닥100'],['OANDA:US30USD','다우'],['FX_IDC:USDKRW','원/달러']];
 SYMBOLS.forEach(function(item){
 var box=document.createElement('div');box.className='mini';box.setAttribute('aria-label',item[1]);
 var wrap=document.createElement('div');wrap.className='tradingview-widget-container';wrap.style.height='100%';wrap.style.width='100%';
