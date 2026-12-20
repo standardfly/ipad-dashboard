@@ -1,0 +1,71 @@
+/* iPad mini 2 (7.9인치, 2048x1536) 전용 레이아웃
+   CSS 뷰포트: 가로 1024x768 / 세로 768x1024, iOS 12 Safari 기준.
+   스크롤 없이 한 화면에 딱 맞도록 body를 전체 높이 flex로 만들고
+   main이 남은 높이를 모두 차지하게 한다. */
+html,body{height:100%}
+body{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden;padding:14px 18px}
+header{-webkit-flex:none;flex:none;margin-bottom:10px}
+#date{font-size:19px;line-height:1.15}
+#clock{font-size:58px;line-height:1}
+#clock .sec{font-size:24px}
+#head-weather{font-size:17px}
+.head-right button{margin-top:6px;padding:6px 14px;font-size:13px}
+main{-webkit-flex:1;flex:1;min-height:0;grid-template-columns:360px 1fr;grid-template-rows:minmax(0,1fr);grid-gap:12px;gap:12px}
+.col{grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-gap:12px;gap:12px;min-height:0}
+.card{padding:16px 18px;border-radius:20px;overflow:hidden}
+.card h2{font-size:16px;margin-bottom:10px}
+.col .card{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#w-icon{width:58px;height:58px;margin-right:14px}
+#w-temp{font-size:50px}
+#w-desc{font-size:16px;margin-top:4px}
+.weather-grid{grid-gap:8px;gap:8px;margin-top:12px}
+.weather-grid div{padding:8px 4px}
+.weather-grid b{font-size:17px}
+#forecast{grid-gap:5px;gap:5px;margin-top:auto;padding-top:10px}
+#forecast div{padding:6px 1px;font-size:12px}
+#forecast img{width:26px;height:26px;margin:3px auto}
+.cal-head{margin-bottom:8px}
+#cal-title{font-size:18px}
+.cal-head button{padding:3px 11px}
+#cal-table{-webkit-flex:1;flex:1;min-height:0}
+th{padding:4px 0;font-size:12px}
+td{padding:7px 0;font-size:16px;line-height:1.15}
+.market{height:auto;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#market-grid{-webkit-flex:1;flex:1;min-height:0;grid-gap:10px;gap:10px;grid-auto-rows:minmax(0,1fr)}
+.kr-card{padding:12px 14px;min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.kr-price{font-size:34px;margin:4px 0 2px}
+.kr-spark{height:36px;margin-top:auto}
+.kr-meta{margin-top:6px}
+footer{-webkit-flex:none;flex:none;margin-top:8px;font-size:11px}
+/* 세로 768x1024: 날씨와 달력을 나란히 놓고, 지수는 3열로 아래에 */
+@media (orientation:portrait){
+body{padding:14px 16px}
+header{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:flex-end;align-items:flex-end}
+.head-right{text-align:right}
+#date{font-size:17px}
+#clock{font-size:50px}
+main{grid-template-columns:1fr;grid-template-rows:302px minmax(0,1fr)}
+.col{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+#market-grid{grid-template-columns:repeat(3,1fr)}
+.kr-price{font-size:32px}
+}
+/* Safari 도구막대가 보여 높이가 768보다 짧을 때: 잘리지 않게 축소 */
+@media (orientation:landscape) and (max-height:700px){
+body{padding:10px 16px}
+header{margin-bottom:8px}
+#date{font-size:16px}
+#clock{font-size:44px}
+#clock .sec{font-size:19px}
+#head-weather{font-size:15px}
+.card{padding:12px 14px}
+.card h2{margin-bottom:6px;font-size:15px}
+#w-icon{width:44px;height:44px}
+#w-temp{font-size:40px}
+.weather-grid{margin-top:8px}
+.weather-grid div{padding:5px 4px}
+#forecast{padding-top:7px}
+#forecast img{width:20px;height:20px}
+td{padding:4px 0;font-size:15px}
+.kr-price{font-size:28px}
+.kr-spark{height:26px}
+}
