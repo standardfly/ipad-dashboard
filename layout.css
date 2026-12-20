@@ -169,3 +169,65 @@ main{grid-template-columns:1fr;grid-template-rows:auto}
 .market{height:auto}
 #market-grid{grid-template-columns:1fr 1fr}
 }
+.kr-card{overflow:hidden}
+/* 미니2 가로(1024x768)에서 Safari 도구막대가 보이면 보이는 높이가
+   768보다 짧아진다. 그 구간에서는 글자와 여백을 한 단계 줄여
+   지수 카드 아래쪽(스파크라인·메타)이 잘리지 않게 한다.
+   body 높이는 viewport.js가 innerHeight에 맞춘다. */
+@media (orientation:landscape) and (max-height:767px){
+body{padding:12px 16px}
+header{margin-bottom:8px}
+#date{font-size:17px}
+#clock{font-size:50px}
+#clock .sec{font-size:21px}
+#head-weather{font-size:15px}
+.head-right button{margin-top:4px;padding:5px 12px;font-size:12px}
+.card{padding:14px 16px}
+.card h2{font-size:15px;margin-bottom:8px}
+#w-icon{width:50px;height:50px;font-size:45px}
+#w-temp{font-size:44px}
+#w-desc{font-size:14px}
+.weather-grid{margin-top:10px}
+.weather-grid div{padding:6px 4px}
+.weather-grid b{font-size:15px}
+#forecast{padding-top:8px}
+#forecast img{width:24px;height:24px}
+.cal-head{margin-bottom:6px}
+#cal-title{font-size:16px}
+td{padding:5px 0;font-size:15px}
+.kr-card{padding:10px 12px}
+.kr-name{font-size:15px}
+.kr-price{font-size:30px;margin:3px 0 1px}
+.kr-change{font-size:14px}
+.kr-spark{height:30px}
+.kr-meta{font-size:11px;margin-top:4px}
+footer{margin-top:6px}
+}
+/* 도구막대까지 포함해 높이가 더 짧을 때 */
+@media (orientation:landscape) and (max-height:640px){
+body{padding:8px 14px}
+header{margin-bottom:6px}
+#date{font-size:14px}
+#clock{font-size:38px}
+#clock .sec{font-size:16px}
+#head-weather{font-size:13px}
+.head-right button{padding:4px 10px;font-size:12px}
+.card{padding:10px 12px}
+.card h2{font-size:14px;margin-bottom:5px}
+#w-icon{width:38px;height:38px;font-size:34px}
+#w-temp{font-size:34px}
+#w-desc{font-size:13px}
+.weather-grid{margin-top:6px}
+.weather-grid div{padding:4px}
+.weather-grid b{font-size:14px}
+#forecast{padding-top:5px}
+#forecast div{font-size:11px;padding:4px 1px}
+#forecast img{width:18px;height:18px}
+#cal-title{font-size:16px}
+th{padding:2px 0}
+td{padding:3px 0;font-size:14px}
+.kr-card{padding:8px 10px}
+.kr-price{font-size:24px}
+.kr-spark{height:20px}
+footer{margin-top:5px;font-size:10px}
+}
