@@ -23,9 +23,11 @@ main{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}.co
 .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.cal-head button{margin:0;padding:4px 12px}#cal-title{font-size:20px;font-weight:800}
 table{width:100%;border-collapse:collapse;text-align:center;font-size:16px}th{color:#93a9c4;padding:6px 0;font-size:13px}td{padding:7px 0;border-radius:10px}
 td.sun,th.sun{color:#ff8a8a}td.sat,th.sat{color:#7db4ff}td.today{background:#2f6fed;color:#fff;font-weight:800}td.dim{color:#54677f}
-.market{height:calc(100vh - 196px);min-height:540px;padding:14px}.market h2{padding:6px 8px 0}
+.market{height:calc(100vh - 196px);min-height:560px;padding:14px}.market h2{padding:6px 8px 0}
+#market-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px;height:calc(100% - 40px)}
+.mini{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;min-height:150px}
 footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
-@media(max-width:900px){main{grid-template-columns:1fr}#clock{font-size:60px}.market{height:560px}header{flex-direction:column;align-items:flex-start}.head-right{text-align:left}}
+@media(max-width:900px){main{grid-template-columns:1fr}#clock{font-size:60px}.market{height:720px}header{flex-direction:column;align-items:flex-start}.head-right{text-align:left}}
 </style></head><body>
 <header><div><div id="date">-</div><div id="clock">--:--</div></div>
 <div class="head-right"><div id="head-weather">날씨 불러오는 중…</div><div id="head-weather-sub">서울 · Open-Meteo</div>
@@ -38,13 +40,7 @@ footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 <section class="card"><div class="cal-head"><button id="cal-prev" type="button">‹</button><div id="cal-title">-</div><button id="cal-next" type="button">›</button></div>
 <table><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr></thead><tbody id="cal-body"></tbody></table></section>
 </div>
-<section class="card market"><h2>📈 지수 · 환율</h2>
-<div class="tradingview-widget-container" style="height:calc(100% - 34px);width:100%">
-<div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
-<div class="tradingview-widget-copyright"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">TradingView에서 모든 시장 추적</span></a></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
-{"colorTheme":"dark","dateRange":"1M","showChart":true,"locale":"kr","width":"100%","height":"100%","largeChartUrl":"","isTransparent":true,"showSymbolLogo":false,"showFloatingTooltip":false,"plotLineColorGrowing":"rgba(41,98,255,1)","plotLineColorFalling":"rgba(41,98,255,1)","gridLineColor":"rgba(240,243,250,0.06)","scaleFontColor":"rgba(209,212,220,1)","belowLineFillColorGrowing":"rgba(41,98,255,0.12)","belowLineFillColorFalling":"rgba(41,98,255,0.12)","belowLineFillColorGrowingBottom":"rgba(41,98,255,0)","belowLineFillColorFallingBottom":"rgba(41,98,255,0)","symbolActiveColor":"rgba(41,98,255,0.12)","tabs":[{"title":"지수 · 환율","symbols":[{"s":"TVC:KOSPI","d":"코스피"},{"s":"TVC:KOSDAQ","d":"코스닥"},{"s":"FOREXCOM:SPXUSD","d":"S&P 500"},{"s":"FOREXCOM:NSXUSD","d":"나스닥100"},{"s":"OANDA:US30USD","d":"다우"},{"s":"FX_IDC:USDKRW","d":"원/달러"}],"originalTitle":"지수 · 환율"}]}
-</script></div></section></main>
+<section class="card market"><h2>📈 지수 · 환율</h2><div id="market-grid"></div></section></main>
 <footer>날씨: Open-Meteo · 지수/환율: TradingView · <span id="updated"></span></footer>
 <script>
 var TZ='Asia/Seoul',$=function(id){return document.getElementById(id);};
@@ -60,4 +56,15 @@ $('cal-prev').onclick=function(){calDate.setMonth(calDate.getMonth()-1);renderCa
 $('cal-next').onclick=function(){calDate.setMonth(calDate.getMonth()+1);renderCal();};
 renderCal();
 $('wake').onclick=function(){var b=this;if('wakeLock' in navigator){navigator.wakeLock.request('screen').then(function(){b.textContent='화면 켜짐 유지 중';}).catch(function(){b.textContent='화면 켜짐 유지 불가';});}else{b.textContent='이 브라우저는 미지원';}};
+var SYMBOLS=[['KRX:KOSPI','코스피'],['KRX:KOSDAQ','코스닥'],['FOREXCOM:SPXUSD','S&P 500'],['FOREXCOM:NSXUSD','나스닥100'],['OANDA:US30USD','다우'],['FX_IDC:USDKRW','원/달러']];
+SYMBOLS.forEach(function(item){
+var box=document.createElement('div');box.className='mini';box.setAttribute('aria-label',item[1]);
+var wrap=document.createElement('div');wrap.className='tradingview-widget-container';wrap.style.height='100%';wrap.style.width='100%';
+var inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.height='100%';inner.style.width='100%';
+wrap.appendChild(inner);
+var s=document.createElement('script');s.type='text/javascript';s.async=true;
+s.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+s.textContent=JSON.stringify({symbol:item[0],width:'100%',height:'100%',locale:'kr',dateRange:'1M',colorTheme:'dark',isTransparent:true,autosize:true,largeChartUrl:'',chartOnly:false,noTimeScale:false});
+wrap.appendChild(s);box.appendChild(wrap);$('market-grid').appendChild(box);
+});
 </script></body></html>
