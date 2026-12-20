@@ -427,3 +427,10 @@ html,body{background:#0b1626}
   #market-grid .mini .spark{height:32px}
 }
 @media(min-width:900px) and (orientation:landscape){main{grid-template-rows:minmax(0,1fr)}}
+/* v12 보정: main 첫 행(뉴스) 고정, 둘째 행(지수)이 남은 높이 사용 */
+@media (min-width:900px) and (orientation:landscape){
+  main{grid-template-rows:176px minmax(0,1fr)}
+  main>.col{grid-row:1/3;min-height:0}
+  main>.news{height:176px;min-height:0;overflow:hidden}
+  main>.market{min-height:0;height:auto!important}
+}
