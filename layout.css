@@ -322,3 +322,4 @@ svg.kr-spark{display:none}
 html,body{background:#0b1626}
 .card{background:#14243e}
 .stat,.hourly div,.mini,.cal-head button{background:#1c304f;border-color:rgba(255,255,255,.12)}
+.weather-grid div,#forecast div,button{background:#1c304f;border-color:rgba(255,255,255,.12)}
