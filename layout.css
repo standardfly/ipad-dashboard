@@ -231,3 +231,49 @@ td{padding:3px 0;font-size:14px}
 .kr-spark{height:20px}
 footer{margin-top:5px;font-size:10px}
 }
+/* 가시성: 대비와 굵기를 높이고 카드 구분을 또렷하게 */
+#date{font-weight:700;color:#dbe7ff}
+#clock{font-weight:800;letter-spacing:-1px}
+#head-weather{font-weight:600;color:#eaf1ff}
+.card{border:1px solid rgba(255,255,255,.09)}
+.card h2{color:#c9d9f6;letter-spacing:.4px}
+#w-temp{font-weight:800}
+#w-desc{color:#dbe7ff;font-weight:600}
+.weather-grid div,#forecast div{background:rgba(255,255,255,.055);border-radius:10px}
+.weather-grid span{color:#a9bcd8}
+.weather-grid b{color:#fff}
+#forecast div{color:#c9d9f6}
+th{color:#a9bcd8;font-weight:700}
+td{font-weight:600}
+#cal-title{font-weight:800}
+.kr-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px}
+.kr-name{font-size:16px;font-weight:700;color:#eaf1ff}
+.kr-price{font-weight:800;letter-spacing:-.5px;color:#fff}
+.kr-change{font-size:15px;font-weight:700}
+.kr-meta{font-size:12px;color:#a9bcd8}
+footer{color:#93a9c9}
+/* 전체 화면(도구막대 없음) 미니2 가로: 남는 높이를 글자 확대에 사용 */
+@media (orientation:landscape) and (min-height:768px) and (max-width:1099px){
+#clock{font-size:62px}
+#w-icon{width:62px;height:62px;font-size:56px}
+#w-temp{font-size:54px}
+#forecast img{width:28px;height:28px}
+td{font-size:17px}
+.kr-price{font-size:36px}
+.kr-spark{height:40px}
+}
+/* 세로: 시계와 지수 숫자를 조금 더 크게 */
+@media (orientation:portrait) and (max-height:1149px){
+#clock{font-size:54px}
+.kr-price{font-size:34px}
+}
+/* 도구막대 구간에서는 위 확대가 적용되지 않게 크기 재확정 */
+@media (orientation:landscape) and (max-height:767px){
+.kr-name{font-size:15px}
+.kr-change{font-size:14px}
+.kr-meta{font-size:11px}
+}
+@media (orientation:landscape) and (max-height:640px){
+.kr-name{font-size:14px}
+.kr-change{font-size:13px}
+}
