@@ -317,3 +317,8 @@ svg.kr-spark{display:none}
 /* 지수 바탕색: 반투명이라 위치에 따라 검게 보이던 문제를 불투명한 남색으로 통일 */
 .market{background:#14243e}
 .market .mini{background:#1c304f;border-color:rgba(255,255,255,.12)}
+
+/* 전체 배경색 통일: 그라데이션 때문에 달력은 검게, 지수는 남색으로 갈리던 문제 */
+html,body{background:#0b1626}
+.card{background:#14243e}
+.stat,.hourly div,.mini,.cal-head button{background:#1c304f;border-color:rgba(255,255,255,.12)}
