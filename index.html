@@ -37,10 +37,9 @@ td.sun,th.sun{color:#ff8a8a}td.sat,th.sat{color:#7db4ff}td.today{background:#2f6
 .kr-meta{color:#647b96;font-size:12px}
 footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 @media(max-width:900px){main{grid-template-columns:1fr}#clock{font-size:60px}.market{height:720px}header{-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;align-items:flex-start}.head-right{text-align:left}}
-</style><link  rel="stylesheet"  href="layout.css?v=11"><script  defer  src="viewport.js?v=1"></script></head><body>
+</style><link  rel="stylesheet"  href="layout.css?v=12"><script  defer  src="viewport.js?v=1"></script></head><body>
 <header><div><div id="date">-</div><div id="clock">--:--</div></div>
-<div class="head-right"><div id="head-weather">날씨 불러오는 중…</div><div id="head-weather-sub">서울 · Open-Meteo</div>
-<button id="wake" type="button">화면 켜짐 유지</button></div></header>
+<div class="head-right"><button id="wake" type="button">화면 켜짐 유지</button></div></header>
 <main><div class="col">
 <section class="card"><h2>날씨 · 서울</h2>
 <div class="weather-now"><div id="w-icon"></div><div><div id="w-temp">--°</div><div id="w-desc">불러오는 중…</div></div></div>
@@ -98,7 +97,7 @@ var c=d.current,dy=d.daily,info=wmo(c.weather_code);
 $('w-icon').innerHTML=wicon(info[0]);
 $('w-temp').textContent=Math.round(c.temperature_2m)+'°C';
 $('w-desc').textContent=info[1];
-$('head-weather').innerHTML='<span style="display:inline-block;width:32px;height:32px">'+wicon(info[0])+'</span>'+Math.round(c.temperature_2m)+'°C · '+info[1];
+if($('head-weather'))if($('head-weather'))$('head-weather').innerHTML='<span style="display:inline-block;width:32px;height:32px">'+wicon(info[0])+'</span>'+Math.round(c.temperature_2m)+'°C · '+info[1];
 $('w-feels').textContent=Math.round(c.apparent_temperature)+'°';
 $('w-hilo').textContent=Math.round(dy.temperature_2m_max[0])+'°/'+Math.round(dy.temperature_2m_min[0])+'°';
 $('w-humidity').textContent=c.relative_humidity_2m+'%';
@@ -112,12 +111,12 @@ $('forecast').innerHTML=h;
 var k=kstNow();$('updated').textContent='날씨 갱신 '+pad(k.getHours())+':'+pad(k.getMinutes());
 },function(){
 $('w-desc').textContent='날씨를 불러오지 못했습니다';
-$('head-weather').textContent='날씨 불러오기 실패';
+if($('head-weather'))$('head-weather').textContent='날씨 불러오기 실패';
 });
 }
 loadWeather();setInterval(loadWeather,600000);
-var calDate=new Date();calDate.setDate(1);
-function renderCal(){var y=calDate.getFullYear(),m=calDate.getMonth();$('cal-title').textContent=y+'년 '+(m+1)+'월';var first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),t=new Date(),h='',day=1,next=1,r,c;for(r=0;r<6;r++){h+='<tr>';for(c=0;c<7;c++){var idx=r*7+c,cls=c===0?'sun':(c===6?'sat':''),label;if(idx<first){label=prev-first+idx+1;cls+=' dim';}else if(day>last){label=next++;cls+=' dim';}else{label=day;if(y===t.getFullYear()&&m===t.getMonth()&&day===t.getDate())cls+=' today';day++;}h+='<td class="'+cls+'">'+label+'</td>';}h+='</tr>';if(day>last&&r>=4)break;}$('cal-body').innerHTML=h;}
+var calDate=kstNow();calDate.setDate(1);
+function renderCal(){var y=calDate.getFullYear(),m=calDate.getMonth();$('cal-title').textContent=y+'년 '+(m+1)+'월';var first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),t=kstNow(),h='',day=1,next=1,r,c;for(r=0;r<6;r++){h+='<tr>';for(c=0;c<7;c++){var idx=r*7+c,cls=c===0?'sun':(c===6?'sat':''),label;if(idx<first){label=prev-first+idx+1;cls+=' dim';}else if(day>last){label=next++;cls+=' dim';}else{label=day;if(y===t.getFullYear()&&m===t.getMonth()&&day===t.getDate())cls+=' today';day++;}h+='<td class="'+cls+'">'+label+'</td>';}h+='</tr>';if(day>last&&r>=4)break;}$('cal-body').innerHTML=h;}
 $('cal-prev').onclick=function(){calDate.setMonth(calDate.getMonth()-1);renderCal();};
 $('cal-next').onclick=function(){calDate.setMonth(calDate.getMonth()+1);renderCal();};
 renderCal();
@@ -168,4 +167,5 @@ CARDS.forEach(function(item){var b=$('card-'+item[0]);if(b)b.getElementsByClassN
 loadData();setInterval(loadData,600000);
 </script><script
 src="news.js?v=1"></script><script
-src="clock.js?v=2"></script>
+src="clock.js?v=3"></script>
+<script>/* v12: 한국시간 자정이 지나면 달력을 다시 그림 */(function(){var last=kstNow().toDateString();setInterval(function(){var n=kstNow();if(n.toDateString()!==last){last=n.toDateString();calDate=new Date(n.getFullYear(),n.getMonth(),1);renderCal();}},30000);})();</script>
