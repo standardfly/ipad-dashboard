@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-21T05:07:32+09:00",
+  "updated_at": "2026-12-21T08:26:55+09:00",
   "kospi": {
     "name": "코스피",
     "price": 5150.48,
-    "change": -3.18,
-    "change_percent": -0.06,
-    "previous_close": 5153.66,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 5150.48,
     "spark": [
       5018.85,
       5239.13,
@@ -39,14 +39,14 @@
       5150.48
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-18T20:15:00+09:00"
+    "traded_at": "2026-12-21T08:26:53+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
     "price": 746.92,
-    "change": 3.46,
-    "change_percent": 0.47,
-    "previous_close": 743.46,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 746.92,
     "spark": [
       638.97,
       667.61,
@@ -80,7 +80,7 @@
       746.92
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-18T20:15:00+09:00"
+    "traded_at": "2026-12-21T08:26:54+09:00"
   },
   "sp500": {
     "name": "S&P 500",
@@ -114,12 +114,12 @@
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1344.38,
-    "change": 1.35,
-    "change_percent": 0.1,
+    "price": 1342.33,
+    "change": -0.7,
+    "change_percent": -0.05,
     "previous_close": 1343.03,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-20T12:45:00.000-0500"
+    "traded_at": "2026-12-20T18:26:00.000-0500"
   }
 }
