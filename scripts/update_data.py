@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""코스피·코스닥 지수를 가져와 data.json에 저장한다.
+"""코스피·코스닥·미국 지수·원달러 환율을 가져와 data.json에 저장한다.
 
-소스 우선순위: 네이버금융 -> Yahoo Finance -> Stooq
-값이 바뀌지 않았으면 파일을 건드리지 않아 불필요한 커밋을 막는다.
+구형 아이패드 사파리에서 TradingView 위젯이 뜨지 않아,
+모든 지수를 이 파일로 내려받아 자체 카드로 표시한다.
+소스: 국내 지수는 네이버금융 우선, 그 외는 Yahoo Finance 우선,
+실패하면 Stooq로 대체한다. 값이 바뀌지 않으면 파일을 건드리지 않는다.
 """
 import csv
 import io
@@ -19,8 +21,18 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "Accept": "application/json,text/plain,*/*"}
 
 INDICES = [
-    {"key": "kospi", "name": "코스피", "naver": "KOSPI", "yahoo": "%5EKS11", "stooq": "%5Ekospi"},
-    {"key": "kosdaq", "name": "코스닥", "naver": "KOSDAQ", "yahoo": "%5EKQ11", "stooq": "%5Ekosdaq"},
+    {"key": "kospi", "name": "코스피", "naver": "KOSPI",
+     "yahoo": "%5EKS11", "stooq": "%5Ekospi"},
+    {"key": "kosdaq", "name": "코스닥", "naver": "KOSDAQ",
+     "yahoo": "%5EKQ11", "stooq": "%5Ekosdaq"},
+    {"key": "sp500", "name": "S&P 500",
+     "yahoo": "%5EGSPC", "stooq": "%5Espx"},
+    {"key": "nasdaq100", "name": "나스닥100",
+     "yahoo": "%5ENDX", "stooq": "%5Endq"},
+    {"key": "dow", "name": "다우",
+     "yahoo": "%5EDJI", "stooq": "%5Edji"},
+    {"key": "usdkrw", "name": "원/달러",
+     "yahoo": "KRW%3DX", "stooq": "usdkrw"},
 ]
 
 
@@ -59,11 +71,10 @@ def from_naver(idx):
     change = num(basic.get("compareToPreviousClosePrice"))
     if price is None or change is None:
         raise ValueError(f"네이버 응답 이상: {basic}")
-    # compareToPreviousClosePrice는 부호가 없을 수 있어 등락 방향 코드로 보정
     direction = str((basic.get("compareToPreviousPrice") or {}).get("code", ""))
-    if direction in ("4", "5"):  # 하락 계열
+    if direction in ("4", "5"):
         change = -abs(change)
-    elif direction in ("1", "2"):  # 상승 계열
+    elif direction in ("1", "2"):
         change = abs(change)
     spark = []
     try:
@@ -81,7 +92,8 @@ def from_yahoo(idx):
            "?range=1mo&interval=1d")
     data = json.loads(fetch(url))
     result = data["chart"]["result"][0]
-    closes = [c for c in result["indicators"]["quote"][0]["close"] if c is not None]
+    closes = [c for c in result["indicators"]["quote"][0]["close"]
+              if c is not None]
     if len(closes) < 2:
         raise ValueError("Yahoo 종가 부족")
     price = result["meta"].get("regularMarketPrice") or closes[-1]
@@ -95,11 +107,21 @@ def from_yahoo(idx):
 def from_stooq(idx):
     text = fetch(f"https://stooq.com/q/d/l/?s={idx['stooq']}&i=d")
     rows = list(csv.DictReader(io.StringIO(text)))
-    closes = [num(r["Close"]) for r in rows if r.get("Close") not in (None, "", "N/D")]
+    closes = [num(r["Close"]) for r in rows
+              if r.get("Close") not in (None, "", "N/D")]
     if len(closes) < 2:
         raise ValueError("Stooq 종가 부족")
     return make(idx["name"], closes[-1], closes[-2], closes, "Stooq",
                 rows[-1].get("Date"))
+
+
+def providers(idx):
+    order = []
+    if "naver" in idx:
+        order.append(("네이버", from_naver))
+    order.append(("Yahoo", from_yahoo))
+    order.append(("Stooq", from_stooq))
+    return order
 
 
 def load_old():
@@ -112,10 +134,8 @@ def load_old():
 def main():
     old = load_old()
     result = {}
-    failures = []
     for idx in INDICES:
-        for label, fn in (("네이버", from_naver), ("Yahoo", from_yahoo),
-                          ("Stooq", from_stooq)):
+        for label, fn in providers(idx):
             try:
                 result[idx["key"]] = fn(idx)
                 print(f"{idx['name']}: {result[idx['key']]['price']} ({label})")
@@ -123,8 +143,7 @@ def main():
             except Exception as exc:
                 print(f"{idx['name']} {label} 실패: {exc}", file=sys.stderr)
         else:
-            failures.append(idx["key"])
-            if idx["key"] in old:  # 실패하면 이전 값 유지
+            if idx["key"] in old:
                 result[idx["key"]] = old[idx["key"]]
                 print(f"{idx['name']}: 이전 값 유지", file=sys.stderr)
     if len(result) < len(INDICES):
