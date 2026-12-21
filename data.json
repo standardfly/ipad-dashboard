@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-21T11:26:29+09:00",
+  "updated_at": "2026-12-21T18:22:26+09:00",
   "kospi": {
     "name": "코스피",
-    "price": 5201.18,
-    "change": 50.7,
-    "change_percent": 0.98,
+    "price": 5290.34,
+    "change": 139.86,
+    "change_percent": 2.72,
     "previous_close": 5150.48,
     "spark": [
       5239.13,
@@ -36,16 +36,16 @@
       5039.69,
       5153.66,
       5150.48,
-      5201.18
+      5290.34
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-21T11:26:00+09:00"
+    "traded_at": "2026-12-21T16:15:00+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
-    "price": 757.83,
-    "change": 10.91,
-    "change_percent": 1.46,
+    "price": 759.19,
+    "change": 12.27,
+    "change_percent": 1.64,
     "previous_close": 746.92,
     "spark": [
       667.61,
@@ -77,17 +77,17 @@
       732.52,
       743.46,
       746.92,
-      757.77
+      759.19
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-21T11:26:00+09:00"
+    "traded_at": "2026-12-21T16:15:00+09:00"
   },
   "sp500": {
     "name": "S&P 500",
     "price": 7301.33,
-    "change": 104.73,
-    "change_percent": 1.46,
-    "previous_close": 7196.6,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 7301.33,
     "spark": [],
     "source": "CNBC",
     "traded_at": "2026-12-18"
@@ -95,9 +95,9 @@
   "nasdaq100": {
     "name": "나스닥100",
     "price": 27826.76,
-    "change": 420.47,
-    "change_percent": 1.53,
-    "previous_close": 27406.29,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 27826.76,
     "spark": [],
     "source": "CNBC",
     "traded_at": "2026-12-18"
@@ -105,21 +105,21 @@
   "dow": {
     "name": "다우",
     "price": 49574.63,
-    "change": 600.84,
-    "change_percent": 1.23,
-    "previous_close": 48973.79,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 49574.63,
     "spark": [],
     "source": "CNBC",
     "traded_at": "2026-12-18"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1338.0,
-    "change": -5.03,
-    "change_percent": -0.37,
+    "price": 1333.25,
+    "change": -9.78,
+    "change_percent": -0.73,
     "previous_close": 1343.03,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-20T21:26:00.000-0500"
+    "traded_at": "2026-12-21T04:22:00.000-0500"
   }
 }
