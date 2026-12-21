@@ -471,3 +471,44 @@ td{padding:3px 0;font-size:18px}
   #market-grid>*{min-height:0!important;height:auto;overflow:hidden}
   #market-grid .mini{min-height:0!important;overflow:hidden}
 }
+/* v15: iPad mini 2 landscape - old Safari safe. No grid/minmax for weather or indices; fixed px heights, larger text. */
+@media (orientation:landscape) and (min-width:901px) and (max-width:1100px) and (max-height:820px){
+main{grid-template-columns:360px 1fr!important;grid-template-rows:196px 1fr!important}
+.weather-now{display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important}
+#w-icon{-webkit-flex:0 0 84px!important;flex:0 0 84px!important;width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;margin-right:18px!important;overflow:hidden!important}
+#w-icon svg,#w-icon img{display:block!important;width:84px!important;height:84px!important;max-width:84px!important;max-height:84px!important}
+.weather-now>div:last-child{-webkit-flex:1 1 auto!important;flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+#w-temp{font-size:64px!important;line-height:1!important;white-space:nowrap!important}
+#w-desc{font-size:23px!important;line-height:1.25!important;margin-top:7px!important;white-space:nowrap!important}
+.weather-grid{display:-webkit-flex!important;display:flex!important;-webkit-flex-wrap:wrap!important;flex-wrap:wrap!important;-webkit-justify-content:space-between!important;justify-content:space-between!important}
+.weather-grid>div{-webkit-flex:0 0 23%!important;flex:0 0 23%!important;width:23%!important;max-width:23%!important;box-sizing:border-box!important}
+.weather-grid span{font-size:15px!important}
+.weather-grid b{font-size:22px!important}
+#forecast{display:-webkit-flex!important;display:flex!important;-webkit-justify-content:space-between!important;justify-content:space-between!important}
+#forecast>div{-webkit-flex:0 0 13.5%!important;flex:0 0 13.5%!important;width:13.5%!important;max-width:13.5%!important;font-size:16px!important;box-sizing:border-box!important}
+#forecast img{width:28px!important;height:28px!important}
+.card h2{font-size:20px!important}
+#market-grid{display:-webkit-flex!important;display:flex!important;-webkit-flex-wrap:wrap!important;flex-wrap:wrap!important;-webkit-justify-content:space-between!important;justify-content:space-between!important;-webkit-align-content:flex-start!important;align-content:flex-start!important;height:auto!important}
+#market-grid>*{-webkit-flex:0 0 32.5%!important;flex:0 0 32.5%!important;width:32.5%!important;max-width:32.5%!important;height:158px!important;min-height:158px!important;max-height:158px!important;margin:0 0 10px 0!important;padding:12px 14px!important;overflow:hidden!important;box-sizing:border-box!important}
+.kr-name,.mini .nm{font-size:19px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.kr-price,.mini .pr{font-size:36px!important;line-height:1.12!important;margin-top:5px!important;white-space:nowrap!important}
+.kr-change,.mini .ch{font-size:18px!important;line-height:1.2!important;margin-top:4px!important;white-space:nowrap!important}
+.kr-spark,.mini .spark{height:30px!important;min-height:30px!important;max-height:30px!important;margin-top:7px!important;overflow:hidden!important}
+.kr-spark svg,.mini .spark svg{display:block!important;width:100%!important;height:30px!important}
+.kr-meta,.mini .meta{font-size:13px!important;line-height:1.2!important;margin-top:4px!important;white-space:nowrap!important;overflow:hidden!important}
+.news-list li{font-size:18px!important;line-height:1.35!important}
+.news-meta{font-size:14px!important}
+#cal-title{font-size:22px!important}
+th{font-size:15px!important}
+td{font-size:20px!important;padding:4px 0!important}
+}
+/* v15: index cards fixed 128px so both rows match within the 692px-high mini 2 viewport. */
+@media (orientation:landscape) and (min-width:901px) and (max-width:1100px) and (max-height:820px){
+#market-grid>*{height:128px!important;min-height:128px!important;max-height:128px!important;padding:10px 12px!important}
+.kr-name,.mini .nm{font-size:18px!important}
+.kr-price,.mini .pr{font-size:32px!important;line-height:1.1!important;margin-top:4px!important}
+.kr-change,.mini .ch{font-size:17px!important;margin-top:3px!important}
+.kr-spark,.mini .spark{height:18px!important;min-height:18px!important;max-height:18px!important;margin-top:5px!important}
+.kr-spark svg,.mini .spark svg{height:18px!important}
+.kr-meta,.mini .meta{display:none!important}
+}
