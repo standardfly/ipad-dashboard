@@ -461,3 +461,13 @@ td{padding:3px 0;font-size:18px}
 .kr-change{font-size:15px;line-height:1.25}
 .kr-meta{font-size:12px;line-height:1.25}
 }
+
+/* 지수 그리드 두 행 정확히 같은 높이: 뉴스 행을 조금 줄이고 지수 영역을 1fr 1fr로 나눔 */
+@media (min-width:901px) and (max-width:1100px) and (max-height:820px){
+  main{grid-template-rows:196px minmax(0,1fr)}
+  main>.news{height:196px;min-height:0;overflow:hidden}
+  main>.market{min-height:0;height:auto!important;overflow:hidden}
+  #market-grid{-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;-webkit-align-content:stretch;align-content:stretch;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;grid-auto-rows:minmax(0,1fr)}
+  #market-grid>*{min-height:0!important;height:auto;overflow:hidden}
+  #market-grid .mini{min-height:0!important;overflow:hidden}
+}
