@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22T10:33:55+09:00",
+  "updated_at": "2026-12-22T16:54:56+09:00",
   "kospi": {
     "name": "코스피",
-    "price": 5212.75,
-    "change": -77.59,
-    "change_percent": -1.47,
+    "price": 5173.41,
+    "change": -116.93,
+    "change_percent": -2.21,
     "previous_close": 5290.34,
     "spark": [
       5375.36,
@@ -36,16 +36,16 @@
       5153.66,
       5150.48,
       5290.34,
-      5212.75
+      5173.41
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-22T10:33:00+09:00"
+    "traded_at": "2026-12-22T16:15:00+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
-    "price": 750.81,
-    "change": -8.38,
-    "change_percent": -1.1,
+    "price": 744.27,
+    "change": -14.92,
+    "change_percent": -1.97,
     "previous_close": 759.19,
     "spark": [
       705.1,
@@ -77,49 +77,49 @@
       743.46,
       746.92,
       759.19,
-      750.81
+      744.27
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-22T10:33:00+09:00"
+    "traded_at": "2026-12-22T16:15:00+09:00"
   },
   "sp500": {
     "name": "S&P 500",
     "price": 7349.16,
-    "change": 47.83,
-    "change_percent": 0.66,
-    "previous_close": 7301.33,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 7349.16,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-21T16:43:54.000-0500"
+    "traded_at": "2026-12-21"
   },
   "nasdaq100": {
     "name": "나스닥100",
     "price": 27897.92,
-    "change": 71.15,
-    "change_percent": 0.26,
-    "previous_close": 27826.76,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 27897.92,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-21T17:15:59.000-0500"
+    "traded_at": "2026-12-21"
   },
   "dow": {
     "name": "다우",
     "price": 49799.83,
-    "change": 225.2,
-    "change_percent": 0.45,
-    "previous_close": 49574.63,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 49799.83,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-21T16:43:59.000-0500"
+    "traded_at": "2026-12-21"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1333.67,
-    "change": 0.8,
-    "change_percent": 0.06,
+    "price": 1340.25,
+    "change": 7.38,
+    "change_percent": 0.55,
     "previous_close": 1332.87,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-21T20:33:00.000-0500"
+    "traded_at": "2026-12-22T02:54:00.000-0500"
   }
 }
