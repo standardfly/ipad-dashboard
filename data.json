@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T15:57:01+09:00",
+  "updated_at": "2026-12-23T23:37:30+09:00",
   "kospi": {
     "name": "코스피",
     "price": 5223.44,
@@ -39,7 +39,7 @@
       5223.44
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-23T15:55:00+09:00"
+    "traded_at": "2026-12-23T20:15:00+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
@@ -80,46 +80,46 @@
       740.53
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-23T15:56:00+09:00"
+    "traded_at": "2026-12-23T20:15:00+09:00"
   },
   "sp500": {
     "name": "S&P 500",
-    "price": 7318.07,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 7314.9,
+    "change": -3.17,
+    "change_percent": -0.04,
     "previous_close": 7318.07,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-22"
+    "traded_at": "2026-12-23T09:37:20.000-0500"
   },
   "nasdaq100": {
     "name": "나스닥100",
-    "price": 27528.26,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 27504.46,
+    "change": -23.8,
+    "change_percent": -0.09,
     "previous_close": 27528.26,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-22"
+    "traded_at": "2026-12-23T09:37:30.000-0500"
   },
   "dow": {
     "name": "다우",
-    "price": 49781.23,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 49883.54,
+    "change": 102.31,
+    "change_percent": 0.21,
     "previous_close": 49781.23,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-22"
+    "traded_at": "2026-12-23T09:37:30.000-0500"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1339.39,
-    "change": 2.36,
+    "price": 1339.42,
+    "change": 2.39,
     "change_percent": 0.18,
     "previous_close": 1337.03,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T01:56:00.000-0500"
+    "traded_at": "2026-12-23T09:37:00.000-0500"
   }
 }
