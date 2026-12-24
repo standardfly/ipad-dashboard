@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-24T11:40:27+09:00",
+  "updated_at": "2026-12-24T16:31:09+09:00",
   "kospi": {
     "name": "코스피",
-    "price": 5247.33,
-    "change": 23.89,
-    "change_percent": 0.46,
+    "price": 5246.43,
+    "change": 22.99,
+    "change_percent": 0.44,
     "previous_close": 5223.44,
     "spark": [
       5290.53,
@@ -36,16 +36,16 @@
       5290.34,
       5173.41,
       5223.44,
-      5247.33
+      5246.43
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-24T11:39:00+09:00"
+    "traded_at": "2026-12-24T16:15:00+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
-    "price": 736.23,
-    "change": -4.3,
-    "change_percent": -0.58,
+    "price": 737.23,
+    "change": -3.3,
+    "change_percent": -0.45,
     "previous_close": 740.53,
     "spark": [
       699.66,
@@ -77,69 +77,69 @@
       759.19,
       744.27,
       740.53,
-      736.23
+      737.23
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-24T11:40:00+09:00"
+    "traded_at": "2026-12-24T16:15:00+09:00"
   },
   "sp500": {
     "name": "S&P 500",
     "price": 7378.44,
-    "change": 60.37,
-    "change_percent": 0.82,
-    "previous_close": 7318.07,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 7378.44,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T16:31:24.000-0500"
+    "traded_at": "2026-12-23"
   },
   "nasdaq100": {
     "name": "나스닥100",
     "price": 27865.04,
-    "change": 336.79,
-    "change_percent": 1.22,
-    "previous_close": 27528.26,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 27865.04,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T17:15:59.000-0500"
+    "traded_at": "2026-12-23"
   },
   "dow": {
     "name": "다우",
     "price": 50106.46,
-    "change": 325.23,
-    "change_percent": 0.65,
-    "previous_close": 49781.23,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 50106.46,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T16:35:03.000-0500"
+    "traded_at": "2026-12-23"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1334.56,
-    "change": -2.99,
-    "change_percent": -0.22,
+    "price": 1335.52,
+    "change": -2.03,
+    "change_percent": -0.15,
     "previous_close": 1337.55,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T21:40:00.000-0500"
+    "traded_at": "2026-12-24T02:30:00.000-0500"
   },
   "vix": {
     "name": "VIX",
     "price": 15.68,
-    "change": -1.67,
-    "change_percent": -9.63,
-    "previous_close": 17.35,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 15.68,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T16:15:01.000-0500"
+    "traded_at": "2026-12-23"
   },
   "sox": {
     "name": "필라델피아반도체",
     "price": 9831.26,
-    "change": 168.63,
-    "change_percent": 1.75,
-    "previous_close": 9662.64,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 9831.26,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-23T17:15:59.000-0500"
+    "traded_at": "2026-12-23"
   }
 }
