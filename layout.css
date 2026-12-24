@@ -49,7 +49,7 @@ header{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:flex-en
 #clock{font-size:50px}
 main{grid-template-columns:1fr;grid-template-rows:minmax(290px,30%) minmax(0,1fr)}
 .col{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
-#market-grid{grid-template-columns:repeat(3,1fr)}
+#market-grid{grid-template-columns:repeat(4,1fr)}
 .kr-price{font-size:32px}
 }
 /* 큰 아이패드 가로 (에어, 프로 11): 글자와 여백 확대 */
