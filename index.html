@@ -37,7 +37,7 @@ td.sun,th.sun,td.holiday{color:#ff8a8a}td.sat,th.sat{color:#7db4ff}td.today{back
 .kr-meta{color:#647b96;font-size:12px}
 footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 @media(max-width:900px){main{grid-template-columns:1fr}#clock{font-size:60px}.market{height:720px}header{-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;align-items:flex-start}.head-right{text-align:left}}
-</style><link  rel="stylesheet"  href="layout.css?v=15"><script  defer  src="viewport.js?v=1"></script></head><body>
+</style><link  rel="stylesheet"  href="layout.css?v=17"><script  defer  src="viewport.js?v=1"></script></head><body>
 <header><div><div id="date">-</div><div id="clock">--:--</div></div>
 <div class="head-right"><button id="wake" type="button">화면 켜짐 유지</button></div></header>
 <main><div class="col">
@@ -122,7 +122,7 @@ $('cal-prev').onclick=function(){calDate.setMonth(calDate.getMonth()-1);renderCa
 $('cal-next').onclick=function(){calDate.setMonth(calDate.getMonth()+1);renderCal();};
 renderCal();
 $('wake').onclick=function(){var b=this;if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').then(function(){b.textContent='화면 켜짐 유지 중';},function(){b.textContent='화면 켜짐 유지 불가';});}else{b.textContent='이 브라우저는 미지원';}};
-var CARDS=[['kospi','코스피'],['kosdaq','코스닥'],['sp500','S&P 500'],['nasdaq100','나스닥100'],['dow','다우'],['usdkrw','원/달러']];
+var CARDS=[['kospi','코스피'],['kosdaq','코스닥'],['sp500','S&P 500'],['nasdaq100','나스닥100'],['dow','다우'],['usdkrw','원/달러'],['vix','VIX']];
 CARDS.forEach(function(item){
 var box=document.createElement('div');box.className='mini kr-card';box.id='card-'+item[0];
 box.innerHTML='<div class="kr-name">'+item[1]+'</div><div class="kr-price">-</div><div class="kr-change flat">불러오는 중…</div><svg class="kr-spark" viewBox="0 0 100 42" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg><div class="kr-meta"></div>';
