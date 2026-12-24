@@ -24,7 +24,7 @@ main{display:grid;grid-template-columns:380px 1fr;grid-gap:18px;align-items:star
 #forecast div{padding:8px 2px;border-radius:12px;background:rgba(255,255,255,.04)}#forecast .fi{display:block;height:28px;margin:3px 0}#forecast .fi svg{width:28px;height:28px}#forecast .lo{color:#8fb6dd}
 .cal-head{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin-bottom:12px}.cal-head button{margin:0;padding:4px 12px}#cal-title{font-size:20px;font-weight:800}
 table{width:100%;border-collapse:collapse;text-align:center;font-size:16px}th{color:#93a9c4;padding:6px 0;font-size:13px}td{padding:7px 0;border-radius:10px}
-td.sun,th.sun{color:#ff8a8a}td.sat,th.sat{color:#7db4ff}td.today{background:#2f6fed;color:#fff;font-weight:800}td.dim{color:#54677f}
+td.sun,th.sun,td.holiday{color:#ff8a8a}td.sat,th.sat{color:#7db4ff}td.today{background:#2f6fed;color:#fff;font-weight:800}td.dim{color:#54677f}
 .market{height:calc(100vh - 196px);min-height:560px;padding:14px}.market h2{padding:6px 8px 0}
 #market-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-gap:10px;height:calc(100% - 40px)}
 .mini{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;min-height:150px}
@@ -49,7 +49,7 @@ footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 <table><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr></thead><tbody id="cal-body"></tbody></table></section>
 </div>
 <section class="card market"><h2>지수 · 환율</h2><div id="market-grid"></div></section></main>
-<footer>날씨: Open-Meteo · 지수/환율: <span id="kr-source">-</span> (10분 갱신) · <span id="updated"></span>·v15</footer>
+<footer>날씨: Open-Meteo · 지수/환율: <span id="kr-source">-</span> (10분 갱신) · <span id="updated"></span>·v16</footer>
 <script>
 var $=function(id){return document.getElementById(id);};
 function pad(n){return (n<10?'0':'')+n;}
@@ -116,7 +116,8 @@ if($('head-weather'))$('head-weather').textContent='날씨 불러오기 실패';
 }
 loadWeather();setInterval(loadWeather,600000);
 var calDate=kstNow();calDate.setDate(1);
-function renderCal(){var y=calDate.getFullYear(),m=calDate.getMonth();$('cal-title').textContent=y+'년 '+(m+1)+'월';var first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),t=kstNow(),h='',day=1,next=1,r,c;for(r=0;r<6;r++){h+='<tr>';for(c=0;c<7;c++){var idx=r*7+c,cls=c===0?'sun':(c===6?'sat':''),label;if(idx<first){label=prev-first+idx+1;cls+=' dim';}else if(day>last){label=next++;cls+=' dim';}else{label=day;if(y===t.getFullYear()&&m===t.getMonth()&&day===t.getDate())cls+=' today';day++;}h+='<td class="'+cls+'">'+label+'</td>';}h+='</tr>';if(day>last&&r>=4)break;}$('cal-body').innerHTML=h;}
+var HOLIDAYS={'2025-12-25':1,'2026-01-01':1,'2026-02-16':1,'2026-02-17':1,'2026-02-18':1,'2026-03-01':1,'2026-03-02':1,'2026-05-05':1,'2026-05-24':1,'2026-05-25':1,'2026-06-06':1,'2026-08-15':1,'2026-08-17':1,'2026-09-24':1,'2026-09-25':1,'2026-09-26':1,'2026-10-03':1,'2026-10-05':1,'2026-10-09':1,'2026-12-25':1,'2027-01-01':1,'2027-02-05':1,'2027-02-06':1,'2027-02-07':1,'2027-02-08':1,'2027-03-01':1,'2027-05-05':1,'2027-05-13':1,'2027-06-06':1,'2027-08-15':1,'2027-08-16':1,'2027-09-14':1,'2027-09-15':1,'2027-09-16':1,'2027-10-03':1,'2027-10-04':1,'2027-10-09':1,'2027-10-11':1,'2027-12-25':1,'2027-12-27':1}
+  function renderCal(){var y=calDate.getFullYear(),m=calDate.getMonth();$('cal-title').textContent=y+'년 '+(m+1)+'월';var first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),t=kstNow(),h='',day=1,next=1,r,c;for(r=0;r<6;r++){h+='<tr>';for(c=0;c<7;c++){var idx=r*7+c,cls=c===0?'sun':(c===6?'sat':''),label;if(idx<first){label=prev-first+idx+1;cls+=' dim';}else if(day>last){label=next++;cls+=' dim';}else{label=day;var hk=y+'-'+(m+1<10?'0':'')+(m+1)+'-'+(day<10?'0':'')+day;if(HOLIDAYS[hk])cls+=' holiday';if(y===t.getFullYear()&&m===t.getMonth()&&day===t.getDate())cls+=' today';day++;}h+='<td class="'+cls+'">'+label+'</td>';}h+='</tr>';if(day>last&&r>=4)break;}$('cal-body').innerHTML=h;}
 $('cal-prev').onclick=function(){calDate.setMonth(calDate.getMonth()-1);renderCal();};
 $('cal-next').onclick=function(){calDate.setMonth(calDate.getMonth()+1);renderCal();};
 renderCal();
