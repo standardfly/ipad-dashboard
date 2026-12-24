@@ -69,7 +69,7 @@
   }
   window.loadNews=loadNews;
   loadNews();
-  setInterval(loadNews,600000);
+  setInterval(loadNews,3600000);
   var header=document.querySelector('header');
   if(header){
     var btn=document.createElement('button');
