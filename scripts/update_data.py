@@ -34,6 +34,8 @@ INDICES = [
      "yahoo": "%5EDJI", "stooq": "%5Edji"},
     {"key": "usdkrw", "name": "원/달러", "cnbc": "KRW%3D",
      "yahoo": "KRW%3DX", "stooq": "usdkrw"},
+    {"key": "vix", "name": "VIX", "cnbc": ".VIX",
+     "yahoo": "%5EVIX", "stooq": "%5Evix"},
 ]
 
 
