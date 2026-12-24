@@ -6,7 +6,7 @@
   var sec=document.createElement('section');
   sec.className='card news';
   var h=document.createElement('h2');
-  h.textContent='최신 뉴스';
+  h.textContent='네이트 랭킹뉴스';
   var list=document.createElement('ul');
   list.className='news-list';
   list.id='news-list';
@@ -31,18 +31,16 @@
     for(var i=0;i<n;i++){
       var it=items[i];
       var title=it.title||'';
-      var src='';
-      var cut=title.lastIndexOf(' - ');
-      if(cut>0){src=title.slice(cut+3);title=title.slice(0,cut);}
+      var src=it.source||'';
       var li=document.createElement('li');
       var a=document.createElement('a');
       a.href=it.link||'#';
       a.target='_blank';
       a.rel='noopener';
-      a.textContent=title;
+      a.textContent=(i+1)+'. '+title;
       var meta=document.createElement('span');
       meta.className='news-meta';
-      meta.textContent=(src?src+' ':'')+timeText(it.pubDate);
+      meta.textContent=(src?src+' ':'')+(it.date||'');
       li.appendChild(a);
       li.appendChild(meta);
       list.appendChild(li);
@@ -55,7 +53,7 @@
     }
   }
   function loadNews(){
-    var url='https://api.rss2json.com/v1/api.json?count=6&rss_url='+encodeURIComponent('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko');
+    var url='news.json?t='+(new Date()).getTime();
     var x=new XMLHttpRequest();
     x.open('GET',url,true);
     x.onreadystatechange=function(){
