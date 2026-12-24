@@ -49,7 +49,7 @@ footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 <table><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr></thead><tbody id="cal-body"></tbody></table></section>
 </div>
 <section class="card market"><h2>지수 · 환율</h2><div id="market-grid"></div></section></main>
-<footer>날씨: Open-Meteo · 지수/환율: <span id="kr-source">-</span> (10분 갱신) · <span id="updated"></span>·v16</footer>
+<footer>날씨: Open-Meteo · 지수/환율: <span id="kr-source">-</span> (1분 갱신) · <span id="updated"></span>·v17</footer>
 <script>
 var $=function(id){return document.getElementById(id);};
 function pad(n){return (n<10?'0':'')+n;}
@@ -114,7 +114,7 @@ $('w-desc').textContent='날씨를 불러오지 못했습니다';
 if($('head-weather'))$('head-weather').textContent='날씨 불러오기 실패';
 });
 }
-loadWeather();setInterval(loadWeather,600000);
+loadWeather();setInterval(loadWeather,3600000);
 var calDate=kstNow();calDate.setDate(1);
 var HOLIDAYS={'2025-12-25':1,'2026-01-01':1,'2026-02-16':1,'2026-02-17':1,'2026-02-18':1,'2026-03-01':1,'2026-03-02':1,'2026-05-05':1,'2026-05-24':1,'2026-05-25':1,'2026-06-06':1,'2026-08-15':1,'2026-08-17':1,'2026-09-24':1,'2026-09-25':1,'2026-09-26':1,'2026-10-03':1,'2026-10-05':1,'2026-10-09':1,'2026-12-25':1,'2027-01-01':1,'2027-02-05':1,'2027-02-06':1,'2027-02-07':1,'2027-02-08':1,'2027-03-01':1,'2027-05-05':1,'2027-05-13':1,'2027-06-06':1,'2027-08-15':1,'2027-08-16':1,'2027-09-14':1,'2027-09-15':1,'2027-09-16':1,'2027-10-03':1,'2027-10-04':1,'2027-10-09':1,'2027-10-11':1,'2027-12-25':1,'2027-12-27':1}
   function renderCal(){var y=calDate.getFullYear(),m=calDate.getMonth();$('cal-title').textContent=y+'년 '+(m+1)+'월';var first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate(),t=kstNow(),h='',day=1,next=1,r,c;for(r=0;r<6;r++){h+='<tr>';for(c=0;c<7;c++){var idx=r*7+c,cls=c===0?'sun':(c===6?'sat':''),label;if(idx<first){label=prev-first+idx+1;cls+=' dim';}else if(day>last){label=next++;cls+=' dim';}else{label=day;var hk=y+'-'+(m+1<10?'0':'')+(m+1)+'-'+(day<10?'0':'')+day;if(HOLIDAYS[hk])cls+=' holiday';if(y===t.getFullYear()&&m===t.getMonth()&&day===t.getDate())cls+=' today';day++;}h+='<td class="'+cls+'">'+label+'</td>';}h+='</tr>';if(day>last&&r>=4)break;}$('cal-body').innerHTML=h;}
@@ -160,12 +160,12 @@ if(d.source)$('kr-source').textContent=d.source;
 }
 function loadData(){
 getJSON('data.json?t='+(new Date()).getTime(),function(d){
-CARDS.forEach(function(item){renderCard(item[0],d[item[0]],d.updated_at);});
+CARDS.forEach(function(item){renderCard(item[0],d[item[0]],d.updated_at);});if(d.updated_at){var u=document.getElementById('updated');if(u)u.textContent='지수 갱신 '+d.updated_at.slice(11,16);}
 },function(){
 CARDS.forEach(function(item){var b=$('card-'+item[0]);if(b)b.getElementsByClassName('kr-change')[0].textContent='데이터 없음';});
 });
 }
-loadData();setInterval(loadData,600000);
+loadData();setInterval(loadData,60000);
 </script><script
 src="news.js?v=1"></script><script
 src="clock.js?v=3"></script>
