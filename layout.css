@@ -512,3 +512,11 @@ td{font-size:20px!important;padding:4px 0!important}
 .kr-spark svg,.mini .spark svg{height:18px!important}
 .kr-meta,.mini .meta{display:none!important}
 }
+/* v17: 7 cards, 4 per row */
+@media (orientation:landscape) and (min-width:901px) and (max-width:1100px) and (max-height:820px){
+#market-grid>*{-webkit-flex:0 0 24%!important;flex:0 0 24%!important;width:24%!important;max-width:24%!important}
+.kr-name,.mini .nm{font-size:16px!important}
+.kr-price,.mini .pr{font-size:26px!important}
+.kr-change,.mini .ch{font-size:15px!important}
+}
+
