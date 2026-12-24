@@ -37,7 +37,7 @@ td.sun,th.sun,td.holiday{color:#ff8a8a}td.sat,th.sat{color:#7db4ff}td.today{back
 .kr-meta{color:#647b96;font-size:12px}
 footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 @media(max-width:900px){main{grid-template-columns:1fr}#clock{font-size:60px}.market{height:720px}header{-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;align-items:flex-start}.head-right{text-align:left}}
-</style><link  rel="stylesheet"  href="layout.css?v=17"><script  defer  src="viewport.js?v=1"></script></head><body>
+</style><link  rel="stylesheet"  href="layout.css?v=20"><script  defer  src="viewport.js?v=1"></script></head><body>
 <header><div><div id="date">-</div><div id="clock">--:--</div></div>
 <div class="head-right"><button id="wake" type="button">화면 켜짐 유지</button></div></header>
 <main><div class="col">
@@ -49,7 +49,7 @@ footer{color:#647b96;font-size:12px;margin-top:14px;text-align:right}
 <table><thead><tr><th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="sat">토</th></tr></thead><tbody id="cal-body"></tbody></table></section>
 </div>
 <section class="card market"><h2>지수 · 환율</h2><div id="market-grid"></div></section></main>
-<footer>날씨: Open-Meteo · 지수/환율: <span id="kr-source">-</span> (1분 갱신) · <span id="updated"></span>·v19</footer>
+<footer>날씨: Open-Meteo · 지수/환율: <span id="kr-source">-</span> (1분 갱신) · <span id="updated"></span>·v20</footer>
 <script>
 var $=function(id){return document.getElementById(id);};
 function pad(n){return (n<10?'0':'')+n;}
@@ -159,25 +159,14 @@ box.getElementsByClassName('kr-meta')[0].textContent=(d.source||'')+(when?' · '
 if(d.source)$('kr-source').textContent=d.source;
 }
 function loadData(){
-var SYM={kospi:'%5EKS11',kosdaq:'%5EKQ11',sp500:'%5EGSPC',nasdaq100:'%5ENDX',dow:'%5EDJI',usdkrw:'KRW%3DX',vix:'%5EVIX',sox:'%5ESOX'};
-var done=0;
-CARDS.forEach(function(item){
-var key=item[0];
-getJSON('https://query1.finance.yahoo.com/v8/finance/chart/'+SYM[key]+'?interval=5m&range=1d',function(r){
-try{
-var res=r.chart.result[0],meta=res.meta,price=meta.regularMarketPrice,prev=meta.chartPreviousClose||meta.previousClose;
-var closes=(res.indicators.quote[0].close||[]).filter(function(v){return v!=null;});
-renderCard(key,{price:price,change:price-prev,change_percent:(price-prev)/prev*100,spark:closes.slice(-30),source:'Yahoo'},null);
-}catch(e){}
-done++;stamp();
-},function(){done++;stamp();});
+getJSON('data.json?t='+(new Date()).getTime(),function(d){
+CARDS.forEach(function(item){renderCard(item[0],d[item[0]],d.updated_at);});
+if(d.updated_at){var u=document.getElementById('updated');if(u)u.textContent='지수 갱신 '+d.updated_at.slice(11,19);}
+},function(){
+CARDS.forEach(function(item){var b=$('card-'+item[0]);if(b)b.getElementsByClassName('kr-change')[0].textContent='데이터 없음';});
 });
-function stamp(){
-if(done<CARDS.length)return;
-var k=kstNow(),u=document.getElementById('updated');
-if(u)u.textContent='지수 갱신 '+pad(k.getHours())+':'+pad(k.getMinutes())+':'+pad(k.getSeconds());
 }
-}
+  }
 loadData();setInterval(loadData,60000);
 </script><script
 src="news.js?v=2"></script><script
