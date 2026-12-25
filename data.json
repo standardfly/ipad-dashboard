@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T09:33:00+09:00",
+  "updated_at": "2026-12-25T15:51:30+09:00",
   "kospi": {
     "name": "코스피",
     "price": 5246.43,
@@ -85,42 +85,42 @@
   "sp500": {
     "name": "S&P 500",
     "price": 7430.93,
-    "change": 52.49,
-    "change_percent": 0.71,
-    "previous_close": 7378.44,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 7430.93,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-24T13:41:06.000-0500"
+    "traded_at": "2026-12-24"
   },
   "nasdaq100": {
     "name": "나스닥100",
     "price": 28003.51,
-    "change": 138.47,
-    "change_percent": 0.5,
-    "previous_close": 27865.04,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 28003.51,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-24T14:15:59.000-0500"
+    "traded_at": "2026-12-24"
   },
   "dow": {
     "name": "다우",
     "price": 50539.15,
-    "change": 432.69,
-    "change_percent": 0.86,
-    "previous_close": 50106.46,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 50539.15,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-24T13:50:51.000-0500"
+    "traded_at": "2026-12-24"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1333.01,
-    "change": -0.44,
-    "change_percent": -0.03,
+    "price": 1336.18,
+    "change": 2.73,
+    "change_percent": 0.2,
     "previous_close": 1333.45,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-24T19:19:00.000-0500"
+    "traded_at": "2026-12-25T01:38:00.000-0500"
   },
   "vix": {
     "name": "VIX",
@@ -130,16 +130,16 @@
     "previous_close": 15.68,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-24T13:15:00.000-0500"
+    "traded_at": "2026-12-24"
   },
   "sox": {
     "name": "필라델피아반도체",
     "price": 9743.25,
-    "change": -88.01,
-    "change_percent": -0.9,
-    "previous_close": 9831.26,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 9743.25,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-24T14:15:59.000-0500"
+    "traded_at": "2026-12-24"
   }
 }
