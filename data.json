@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T09:21:12+09:00",
+  "updated_at": "2026-12-28T15:57:37+09:00",
   "kospi": {
     "name": "코스피",
-    "price": 5185.3,
-    "change": -61.13,
-    "change_percent": -1.17,
+    "price": 5139.09,
+    "change": -107.34,
+    "change_percent": -2.05,
     "previous_close": 5246.43,
     "spark": [
       5100.5,
@@ -36,16 +36,16 @@
       5173.41,
       5223.44,
       5246.43,
-      5185.3
+      5139.09
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-28T09:20:00+09:00"
+    "traded_at": "2026-12-28T15:57:00+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
-    "price": 734.32,
-    "change": -2.91,
-    "change_percent": -0.39,
+    "price": 737.7,
+    "change": 0.47,
+    "change_percent": 0.06,
     "previous_close": 737.23,
     "spark": [
       665.65,
@@ -77,17 +77,17 @@
       744.27,
       740.53,
       737.23,
-      734.32
+      737.7
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-28T09:20:00+09:00"
+    "traded_at": "2026-12-28T15:57:00+09:00"
   },
   "sp500": {
     "name": "S&P 500",
     "price": 7430.93,
-    "change": 52.49,
-    "change_percent": 0.71,
-    "previous_close": 7378.44,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 7430.93,
     "spark": [],
     "source": "CNBC",
     "traded_at": "2026-12-24"
@@ -95,9 +95,9 @@
   "nasdaq100": {
     "name": "나스닥100",
     "price": 28003.51,
-    "change": 138.47,
-    "change_percent": 0.5,
-    "previous_close": 27865.04,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 28003.51,
     "spark": [],
     "source": "CNBC",
     "traded_at": "2026-12-24"
@@ -105,22 +105,22 @@
   "dow": {
     "name": "다우",
     "price": 50539.15,
-    "change": 432.69,
-    "change_percent": 0.86,
-    "previous_close": 50106.46,
+    "change": 0.0,
+    "change_percent": 0.0,
+    "previous_close": 50539.15,
     "spark": [],
     "source": "CNBC",
     "traded_at": "2026-12-24"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1334.29,
-    "change": 1.49,
-    "change_percent": 0.11,
+    "price": 1335.02,
+    "change": 2.22,
+    "change_percent": 0.17,
     "previous_close": 1332.8,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-27T19:21:00.000-0500"
+    "traded_at": "2026-12-28T01:57:00.000-0500"
   },
   "vix": {
     "name": "VIX",
