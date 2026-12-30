@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T18:56:22+09:00",
+  "updated_at": "2026-12-31T02:23:58+09:00",
   "kospi": {
     "name": "코스피",
     "price": 5177.8,
@@ -39,7 +39,7 @@
       5177.8
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-30T16:15:00+09:00"
+    "traded_at": "2026-12-30T20:15:00+09:00"
   },
   "kosdaq": {
     "name": "코스닥",
@@ -80,66 +80,66 @@
       779.11
     ],
     "source": "네이버금융",
-    "traded_at": "2026-12-30T16:15:00+09:00"
+    "traded_at": "2026-12-30T20:15:00+09:00"
   },
   "sp500": {
     "name": "S&P 500",
-    "price": 7393.4,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 7350.27,
+    "change": -43.13,
+    "change_percent": -0.58,
     "previous_close": 7393.4,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-29"
+    "traded_at": "2026-12-30T12:23:55.000-0500"
   },
   "nasdaq100": {
     "name": "나스닥100",
-    "price": 27755.77,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 27636.59,
+    "change": -119.18,
+    "change_percent": -0.43,
     "previous_close": 27755.77,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-29"
+    "traded_at": "2026-12-30T12:23:57.000-0500"
   },
   "dow": {
     "name": "다우",
-    "price": 50455.94,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 50108.47,
+    "change": -347.47,
+    "change_percent": -0.69,
     "previous_close": 50455.94,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-29"
+    "traded_at": "2026-12-30T12:23:58.000-0500"
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1332.0,
-    "change": 0.49,
-    "change_percent": 0.04,
+    "price": 1334.87,
+    "change": 3.36,
+    "change_percent": 0.25,
     "previous_close": 1331.51,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-30T04:56:00.000-0500"
+    "traded_at": "2026-12-30T12:23:00.000-0500"
   },
   "vix": {
     "name": "VIX",
-    "price": 15.63,
-    "change": 0.08,
-    "change_percent": 0.51,
+    "price": 16.3,
+    "change": 0.75,
+    "change_percent": 4.82,
     "previous_close": 15.55,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-30T04:56:16.000-0500"
+    "traded_at": "2026-12-30T12:23:46.000-0500"
   },
   "sox": {
     "name": "필라델피아반도체",
-    "price": 9634.8,
-    "change": 0.0,
-    "change_percent": 0.0,
+    "price": 9547.66,
+    "change": -87.14,
+    "change_percent": -0.9,
     "previous_close": 9634.8,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-29"
+    "traded_at": "2026-12-30T12:23:58.000-0500"
   }
 }
