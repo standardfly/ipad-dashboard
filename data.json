@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:50:44+09:00",
+  "updated_at": "2026-12-31T12:09:13+09:00",
   "kospi": {
     "name": "코스피",
     "price": 5177.8,
@@ -114,13 +114,13 @@
   },
   "usdkrw": {
     "name": "원/달러",
-    "price": 1334.79,
-    "change": -0.56,
-    "change_percent": -0.04,
+    "price": 1328.6,
+    "change": -6.75,
+    "change_percent": -0.51,
     "previous_close": 1335.35,
     "spark": [],
     "source": "CNBC",
-    "traded_at": "2026-12-30T17:50:00.000-0500"
+    "traded_at": "2026-12-30T22:09:00.000-0500"
   },
   "vix": {
     "name": "VIX",
